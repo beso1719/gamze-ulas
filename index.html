@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nişan davetiyesi</title>
-<meta name="claude:search" content="Tek dokunuşla açılan hareketli dijital nişan davetiyesi. Açılışta yaprak ve ışık videosu üzerinde isimler ve Davetiyeyi aç düğmesi görünür; dokununca video arka plana çekilir, altın yüzüklü kart yükselir ve içindeki tarih, saat, aile isimleri ve adres sırayla belirir. Konuma git ve takvime ekle düğmeleri vardır. Krem kâğıt, adaçayı yeşili yapraklar ve altın detaylı zarif davetiye.">
+<meta name="claude:search" content="Tek dokunuşla açılan hareketli dijital nişan davetiyesi. Açılışta yaprak ve ışık videosu üzerinde isimler ve Davetiyeyi aç düğmesi görünür; dokununca video arka plana çekilir, altın yüzüklü kart yükselir ve içindeki tarih, saat, aile isimleri ve adres sırayla belirir. Konuma git, takvime ekle ve not bırak düğmeleri vardır; misafirlerin notları kartın altında tek tek döner, ayrı bir sayfada hepsi okunur. Krem kâğıt, adaçayı yeşili yapraklar ve altın detaylı zarif davetiye.">
 <meta name="description" content="Gamze & Ulaş nişan davetiyesi · 23 Ocak 2027 Cumartesi, saat 14.00 · Aktepe, Hassa / Hatay">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gamze & Ulaş · Nişan Davetiyesi">
@@ -127,8 +127,61 @@ body.open .acts{animation:up 1.5s var(--slow) var(--ad, 6.6s) forwards}
 .btn svg{width:18px;height:18px;flex:none}
 
 .btn.ghost{background:rgb(255 253 247/.6)}
-body.has-notes .card{width:min(92vw,460px,calc((100dvh - 190px) * .5575))}
-#notesBtn{flex-basis:100%;justify-content:center;max-width:340px;background:linear-gradient(180deg,#fffaf0,#f5ead2);border-color:var(--gold)}
+body.has-notes .card{width:min(92vw,460px,calc((100dvh - 245px) * .5575))}
+body.has-notes main{gap:12px;padding-top:14px;padding-bottom:16px}
+#notesBtn{background:linear-gradient(180deg,#fffaf0,#f5ead2);border-color:var(--gold)}
+.btn .sm{display:none}
+@media (max-width:520px){
+  body.has-notes .acts{gap:8px;flex-wrap:nowrap}
+  body.has-notes .btn{padding:9px 14px;font-size:16px;gap:6px;min-height:44px}
+  body.has-notes .btn .lg{display:none}
+  body.has-notes .btn .sm{display:inline}
+}
+/* altta dönen notlar */
+#ticker{position:relative;width:min(100%,560px);min-height:78px;padding:12px 22px 14px;cursor:pointer;display:grid;place-items:center;
+  text-align:center;overflow:hidden;opacity:0;border-radius:16px}
+#ticker[hidden]{display:none}
+body.open #ticker{animation:up 1.5s var(--slow) var(--td,7s) forwards}
+#ticker:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#ticker .ti{transition:opacity .7s ease,transform .8s var(--slow),filter .7s ease;width:100%}
+#ticker .ti.out{opacity:0;transform:translateY(-12px);filter:blur(6px)}
+#ticker .ti.pre{opacity:0;transform:translateY(12px);filter:blur(6px);transition:none}
+#ticker .tq{margin:0;font-style:italic;font-size:17px;line-height:1.35;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#ticker .tw{font:400 25px/1.15 "Pinyon Script",cursive;color:var(--gold-d)}
+#ticker .tw:empty{display:none}
+#ticker .bar{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--gold);opacity:.55}
+@keyframes bar{to{transform:scaleX(1)}}
+.btn{white-space:nowrap}
+/* kısa ekranlar (küçük telefonlar) */
+@media (max-height:700px){
+  body.has-notes .card{width:min(92vw,460px,calc((100dvh - 205px) * .5575))}
+  body.has-notes main{gap:9px;padding-top:10px;padding-bottom:10px}
+  #ticker{min-height:0;padding:8px 16px 10px}
+  #ticker .tq{-webkit-line-clamp:1;font-size:15px}
+  #ticker .tw{font-size:20px}
+  .card .kick{font-size:max(9px,3cqw);letter-spacing:.18em}
+  .when,.when b{font-size:max(12px,4.4cqw)}
+  .fam small{font-size:max(10px,3.2cqw)}
+  .fam span{font-size:max(12px,4.3cqw)}
+  .addr{font-size:max(11px,3.5cqw)}
+}
+
+/* müzik düğmesi */
+#mute{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:9;width:46px;height:46px;border-radius:50%;padding:0;
+  display:grid;place-items:center;cursor:pointer;color:var(--gold-d);opacity:0;transition:opacity 1s ease,transform .3s var(--slow)}
+#mute[hidden]{display:none}
+body.open #mute{opacity:1}
+#mute:hover{transform:scale(1.06)}
+#mute:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#mute .eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+#mute .eq i{display:block;width:3px;height:100%;border-radius:2px;background:currentColor;transform-origin:bottom;transform:scaleY(.3)}
+#mute.on .eq i{animation:eq 1s ease-in-out infinite alternate}
+#mute.on .eq i:nth-child(2){animation-delay:-.4s;animation-duration:.8s}
+#mute.on .eq i:nth-child(3){animation-delay:-.7s;animation-duration:1.15s}
+#mute.on .eq i:nth-child(4){animation-delay:-.2s;animation-duration:.9s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+#mute:not(.on)::after{content:"";position:absolute;width:26px;height:2px;background:currentColor;transform:rotate(-45deg);border-radius:2px}
 .acts{max-width:560px}
 .btn[hidden]{display:none}
 .btn .cnt{font-weight:500;opacity:.75}
@@ -185,6 +238,8 @@ body.notes #notes{visibility:visible;opacity:1;transition:opacity 1.1s ease .35s
 </div>
 <div id="glow" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
+<audio id="music" src="muzik/dilerim-ki.mp3" preload="auto" loop></audio>
+<button id="mute" class="glass" type="button" aria-label="Müziği kapat" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 
 <div id="intro" role="button" tabindex="-1" aria-label="Davetiyeyi aç">
   <div class="in">
@@ -217,16 +272,20 @@ body.notes #notes{visibility:visible;opacity:1;transition:opacity 1.1s ease .35s
   <div class="acts">
     <a class="btn solid" id="mapBtn" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      Konuma git
+      <span class="lg">Konuma git</span><span class="sm">Konum</span>
     </a>
     <a class="btn" id="calBtn" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-      Takvime ekle
+      <span class="lg">Takvime ekle</span><span class="sm">Takvim</span>
     </a>
     <button class="btn" id="notesBtn" type="button" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg>
-      Not bırak <span class="cnt" id="ncnt"></span>
+      <span class="lg">Not bırak</span><span class="sm">Notlar</span> <span class="cnt" id="ncnt"></span>
     </button>
+  </div>
+  <div id="ticker" class="glass" role="button" tabindex="0" aria-label="Bütün notları gör" aria-live="polite" hidden>
+    <div class="ti"><p class="tq"></p><div class="tw"></div></div>
+    <i class="bar"></i>
   </div>
 </main>
 
@@ -298,10 +357,41 @@ function open(){
   if (opened) return;
   opened = true;
   vid.play().catch(() => {});           // otomatik oynatma engellendiyse dokunuşla başlat
+  startMusic();
   document.body.classList.add("open");
   setTimeout(() => $("#intro").remove(), 1800);
   if (!RM) startFx();
 }
+
+/* ---- müzik: davetiyeyi açan dokunuşla yavaşça başlar ---- */
+const music = $("#music"), muteBtn = $("#mute");
+let wantMusic = true, fadeT = null;
+function fadeTo(v, ms){
+  clearInterval(fadeT);
+  const v0 = music.volume, t0 = performance.now();
+  fadeT = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    try { music.volume = v0 + (v - v0) * k; } catch {}
+    if (k >= 1){ clearInterval(fadeT); if (v === 0) music.pause(); }
+  }, 50);
+}
+function setBtn(on){ muteBtn.classList.toggle("on", on); muteBtn.setAttribute("aria-label", on ? "Müziği kapat" : "Müziği aç"); }
+function startMusic(){
+  muteBtn.hidden = false;
+  try { music.volume = 0; } catch {}
+  music.play().then(() => { setBtn(true); fadeTo(.6, 3000); }).catch(() => setBtn(false));
+}
+muteBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  if (music.paused || !muteBtn.classList.contains("on")){
+    wantMusic = true; music.play().then(() => { setBtn(true); fadeTo(.6, 1200); }).catch(() => {});
+  } else { wantMusic = false; setBtn(false); fadeTo(0, 700); }
+});
+document.addEventListener("visibilitychange", () => {
+  if (!opened) return;
+  if (document.hidden) music.pause();
+  else if (wantMusic) music.play().then(() => setBtn(true)).catch(() => setBtn(false));
+});
 
 /* ---- efektler: altın toz, süzülen yapraklar, açılışta parıltı patlaması, kartın 3D eğilmesi ---- */
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -378,22 +468,48 @@ async function load(){
     const fresh = (j.notes || []).filter(n => n && n.ad && n.not);
     const changed = fresh.length !== notes.length || fresh.some((n, i) => key(n) !== key(notes[i] || {}));
     notes = fresh;
+    if (changed){ tIdx = 0; }
     if (changed || !list.children.length) render();
     return true;
   } catch { if (!notes.length) list.innerHTML = `<p class="nempty">Notlar şu an yüklenemedi, biraz sonra tekrar deneyin.</p>`; return false; }
   finally { clearTimeout(tm); }
 }
-if (API) load().then(ok => { if (ok){ $("#notesBtn").hidden = false; document.body.classList.add("has-notes"); } });
+/* davetiyenin altında notlar tek tek döner */
+const TICK = 6500, tk = $("#ticker"), tItem = tk.querySelector(".ti"), tBar = tk.querySelector(".bar");
+let tIdx = 0, tTimer = null, tFirst = true;
+function tick(){
+  const n = notes.length ? notes[tIdx++ % notes.length] : null;
+  const fill = () => {
+    tItem.querySelector(".tq").textContent = n ? `“${n.not}”` : "Henüz not yok. İlk notu siz bırakın, buraya dokunun.";
+    tItem.querySelector(".tw").textContent = n ? n.ad : "";
+    tItem.classList.remove("out"); tItem.classList.add("pre");
+    requestAnimationFrame(() => requestAnimationFrame(() => tItem.classList.remove("pre")));
+    tBar.style.animation = "none"; void tBar.offsetWidth;
+    tBar.style.animation = n && notes.length > 1 ? `bar ${TICK}ms linear forwards` : "none";
+  };
+  if (tFirst){ tFirst = false; fill(); } else { tItem.classList.add("out"); setTimeout(fill, 700); }
+}
+function startTicker(){ clearInterval(tTimer); tick(); tTimer = setInterval(() => { if (!document.hidden && !document.body.classList.contains("notes")) tick(); }, TICK); }
+tk.style.setProperty("--td", (2.1 + (5.4 + C.families.length * .6) * .6 + .5).toFixed(2) + "s");
+tk.addEventListener("click", () => showNotes(true));
+tk.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); showNotes(true); } });
+if (API) load().then(ok => {
+  if (!ok) return;
+  $("#notesBtn").hidden = false; tk.hidden = false;
+  document.body.classList.add("has-notes");
+  startTicker();
+  poll = setInterval(load, 30000);
+});
 $("#ntext").addEventListener("input", e => $("#ncount").textContent = `${e.target.value.length} / 500`);
 function showNotes(on){
   document.body.classList.toggle("notes", on);
   stage.style.transform = "";
   if (on){
     $("#notes").scrollTop = 0;
-    load(); clearInterval(poll); poll = setInterval(load, 25000);
+    load();
     if (location.hash !== "#notlar") history.replaceState(null, "", "#notlar");
   } else {
-    clearInterval(poll);
+    tIdx = 0; tFirst = true; startTicker();
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   }
 }
@@ -413,7 +529,7 @@ $("#nform").addEventListener("submit", async e => {
     const n = { ad: ad.slice(0, 40), not: not.slice(0, 500), t: Date.now() };
     mine.add(key(n));
     try { localStorage.setItem("mine", JSON.stringify([...mine])); localStorage.setItem("nname", ad); } catch {}
-    notes = [n, ...notes]; render();
+    notes = [n, ...notes]; tIdx = 0; render();
     $("#ntext").value = ""; $("#ncount").textContent = "0 / 500";
     msg.textContent = "Teşekkürler, notunuz eklendi.";
     setTimeout(load, 2500);

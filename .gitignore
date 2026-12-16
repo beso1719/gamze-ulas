@@ -12,3 +12,6 @@
 /video/*
 !/video/yaprak.mp4
 !/video/yaprak.jpg
+!/muzik/
+/muzik/*
+!/muzik/dilerim-ki.mp3
