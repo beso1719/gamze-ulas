@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Not yönetimi · Gamze & Ulaş</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2f4128">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='25' cy='34' r='15' fill='none' stroke='%23c9a24e' stroke-width='5'/%3E%3Ccircle cx='40' cy='30' r='15' fill='none' stroke='%23a98642' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f4f1ea;--card:#fffdf8;--ink:#2f3a28;--ink2:#5f6a57;--line:#e3dccd;
+  --gold:#a98642;--gold-d:#8a6b2f;--sage:#5f7a5c;--red:#a23b2c;--deep:#2f4128}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.5 "Cormorant Garamond",Georgia,serif;min-height:100vh}
+button,input{font:inherit;color:inherit}
+header{background:var(--deep);color:#fbf6e8;padding:22px 16px 20px;text-align:center}
+header h1{margin:0;font:400 clamp(40px,9vw,60px)/1.05 "Pinyon Script",cursive}
+header h1 .amp{color:#e3c27e;padding:0 .08em}
+header p{margin:2px 0 0;font-size:17px;opacity:.85}
+.wrap{width:min(100%,860px);margin:0 auto;padding:22px 16px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px -24px rgb(47 58 40/.35)}
+#login{max-width:420px;margin:30px auto;padding:24px;display:grid;gap:12px}
+#login h2{margin:0;font-size:24px;font-weight:600}
+#login p{margin:0;color:var(--ink2);font-size:16px}
+label{display:grid;gap:4px;font-size:15px;font-weight:600;color:var(--ink2)}
+input{width:100%;font-size:17px;padding:11px 14px;border:1px solid #d6cbb2;border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgb(169 134 66/.2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 18px;border-radius:999px;cursor:pointer;
+  font-size:16px;font-weight:600;border:1px solid #cfc2a4;background:#fff;color:var(--ink);white-space:nowrap;transition:background .2s,transform .2s}
+.btn:hover{background:#faf6ec}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.solid{background:var(--deep);border-color:var(--deep);color:#fbf6e8}
+.btn.solid:hover{background:#3a5032}
+.btn.danger{color:var(--red);border-color:#e2b9b0}
+.btn.danger.sure{background:var(--red);border-color:var(--red);color:#fff}
+.msg{min-height:1.4em;margin:0;font-style:italic;color:var(--ink2);font-size:16px}
+.msg.err{color:var(--red)}
+#panel[hidden],#login[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stat{padding:12px 14px;text-align:center}
+.stat b{display:block;font-size:34px;line-height:1.1;font-weight:600;color:var(--deep)}
+.stat span{font-size:15px;color:var(--ink2)}
+.stat.hid b{color:var(--gold-d)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:4px;background:#ebe5d7;border-radius:999px;padding:4px}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:16px;font-weight:600;color:var(--ink2);min-height:38px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.08)}
+.tools input{flex:1 1 180px;min-height:44px;padding:8px 14px;font-size:16px}
+.tools .sp{flex:1}
+#list{display:grid;gap:12px}
+.note{padding:16px 18px;display:grid;gap:8px;transition:opacity .3s,transform .3s}
+.note.gizli{background:#f6f2e8;border-style:dashed}
+.note.gizli .txt{color:var(--ink2)}
+.note .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.note .who{font:400 30px/1.1 "Pinyon Script",cursive;color:var(--gold-d)}
+.note time{font-size:15px;color:var(--ink2)}
+.chip{font-size:13px;font-weight:700;letter-spacing:.04em;padding:2px 10px;border-radius:999px;background:#efe3c6;color:var(--gold-d)}
+.note .txt{margin:0;font-size:19px;white-space:pre-line;overflow-wrap:anywhere}
+.note .acts{display:flex;gap:8px;flex-wrap:wrap}
+.note.gone{opacity:0;transform:scale(.97)}
+.empty{text-align:center;color:var(--ink2);font-style:italic;padding:30px 10px}
+.foot{margin-top:22px;text-align:center;font-size:15px;color:var(--ink2)}
+.foot a{color:var(--sage)}
+@media (max-width:520px){.stat b{font-size:28px}.tools .sp{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Gamze<span class="amp">&amp;</span>Ulaş</h1>
+  <p>Not yönetimi</p>
+</header>
+
+<div class="wrap">
+  <form id="login" class="box" autocomplete="on">
+    <h2>Giriş</h2>
+    <p>Notları gizlemek veya silmek için yönetim şifresini yazın.</p>
+    <input type="text" name="username" value="gamze-ulas-yonetim" autocomplete="username" hidden>
+    <label>Şifre<input type="password" id="pw" autocomplete="current-password" required></label>
+    <button class="btn solid" type="submit" id="loginBtn">Giriş yap</button>
+    <p class="msg" id="lmsg" role="status"></p>
+  </form>
+
+  <section id="panel" hidden>
+    <div class="stats">
+      <div class="stat box"><b id="sAll">0</b><span>Toplam</span></div>
+      <div class="stat box"><b id="sVis">0</b><span>Görünen</span></div>
+      <div class="stat box hid"><b id="sHid">0</b><span>Gizli</span></div>
+    </div>
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="Filtre">
+        <button type="button" data-f="all" aria-pressed="true">Hepsi</button>
+        <button type="button" data-f="vis" aria-pressed="false">Görünen</button>
+        <button type="button" data-f="hid" aria-pressed="false">Gizli</button>
+      </div>
+      <input type="search" id="q" placeholder="İsim veya notta ara" aria-label="Ara">
+      <button class="btn" type="button" id="refresh">Yenile</button>
+      <button class="btn" type="button" id="logout">Çıkış</button>
+    </div>
+    <p class="msg" id="pmsg" role="status"></p>
+    <div id="list"></div>
+    <p class="foot">Gizlenen notlar sitede görünmez ama burada kalır; istediğiniz zaman geri gösterebilirsiniz. Silinen not geri gelmez.<br>
+      <a href="./">Davetiyeye git</a></p>
+  </section>
+</div>
+
+<script>
+{
+const API = "https://script.google.com/macros/s/AKfycbxcpoRaIMZE5K5nd_9Hfh3wrzrUZukJkmEx7xQEbsNN3QXSWSvXg33z-illpS58_Jpu1A/exec";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const p2 = n => String(n).padStart(2, "0");
+const fmt = t => { const x = new Date(t); return isNaN(x) ? "" : `${x.getDate()} ${MON[x.getMonth()]} ${x.getFullYear()}, ${p2(x.getHours())}.${p2(x.getMinutes())}`; };
+const ERR = {
+  "yanlis": "Şifre yanlış.",
+  "kilit": "Çok fazla yanlış deneme yapıldı. 15 dakika sonra tekrar deneyin.",
+  "sifre-yok": "Henüz yönetim şifresi belirlenmemiş. Google E-Tablo'da Davetiye > Yönetim şifresi belirle menüsünü kullanın.",
+  "yok": "Bu not bulunamadı; başka biri silmiş olabilir. Liste yenilendi.",
+};
+let pw = "", notes = [], filter = "all";
+try { pw = sessionStorage.getItem("ypw") || ""; } catch {}
+
+async function call(body){
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await fetch(API, { method: "POST", body: JSON.stringify({ admin: 1, pw, ...body }), signal: ctl.signal });
+    return await r.json();
+  } catch { return { ok: false, error: "ag" }; }
+  finally { clearTimeout(tm); }
+}
+const errText = e => ERR[e] || "Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.";
+
+function show(panel){ $("#login").hidden = panel; $("#panel").hidden = !panel; }
+
+async function load(silent){
+  if (!silent) $("#pmsg").textContent = "Notlar yükleniyor…";
+  const j = await call({ action: "list" });
+  if (!j.ok){
+    if (j.error === "yanlis" || j.error === "sifre-yok" || j.error === "kilit"){ logout(errText(j.error)); return false; }
+    $("#pmsg").textContent = errText(j.error); $("#pmsg").classList.add("err"); return false;
+  }
+  $("#pmsg").classList.remove("err"); $("#pmsg").textContent = "";
+  notes = j.notes || []; render(); return true;
+}
+
+function render(){
+  const vis = notes.filter(n => !n.gizli).length;
+  $("#sAll").textContent = notes.length; $("#sVis").textContent = vis; $("#sHid").textContent = notes.length - vis;
+  const q = $("#q").value.trim().toLocaleLowerCase("tr");
+  const rows = notes.filter(n => (filter === "all" || (filter === "vis" ? !n.gizli : n.gizli)) &&
+    (!q || (n.ad + " " + n.not).toLocaleLowerCase("tr").includes(q)));
+  if (!rows.length){ $("#list").innerHTML = `<p class="empty">${notes.length ? "Bu filtrede not yok." : "Henüz hiç not bırakılmamış."}</p>`; return; }
+  $("#list").innerHTML = rows.map(n => `
+    <article class="note box${n.gizli ? " gizli" : ""}" data-id="${esc(n.id)}">
+      <div class="top"><span class="who">${esc(n.ad)}</span><time>${fmt(n.t)}</time>${n.gizli ? `<span class="chip">Sitede gizli</span>` : ""}</div>
+      <p class="txt">${esc(n.not)}</p>
+      <div class="acts">
+        <button class="btn" type="button" data-a="${n.gizli ? "show" : "hide"}">${n.gizli ? "Sitede göster" : "Sitede gizle"}</button>
+        <button class="btn danger" type="button" data-a="delete">Sil</button>
+      </div>
+    </article>`).join("");
+}
+
+$("#list").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const card = b.closest(".note"), id = card.dataset.id, a = b.dataset.a;
+  if (a === "delete" && !b.classList.contains("sure")){
+    b.classList.add("sure"); b.textContent = "Emin misiniz? Kalıcı olarak sil";
+    setTimeout(() => { if (b.isConnected){ b.classList.remove("sure"); b.textContent = "Sil"; } }, 4000);
+    return;
+  }
+  card.querySelectorAll("button").forEach(x => x.disabled = true);
+  $("#pmsg").textContent = a === "delete" ? "Siliniyor…" : a === "hide" ? "Gizleniyor…" : "Gösteriliyor…";
+  const j = await call({ action: a, id });
+  if (!j.ok){ $("#pmsg").textContent = errText(j.error); $("#pmsg").classList.add("err"); await load(true); return; }
+  if (a === "delete"){ card.classList.add("gone"); notes = notes.filter(n => n.id !== id); setTimeout(render, 300); $("#pmsg").textContent = "Not silindi."; }
+  else { const n = notes.find(n => n.id === id); if (n) n.gizli = a === "hide"; render(); $("#pmsg").textContent = a === "hide" ? "Not sitede gizlendi." : "Not yeniden sitede görünüyor."; }
+});
+
+$("#login").addEventListener("submit", async e => {
+  e.preventDefault();
+  pw = $("#pw").value; if (!pw) return;
+  $("#loginBtn").disabled = true; $("#lmsg").classList.remove("err"); $("#lmsg").textContent = "Kontrol ediliyor…";
+  const j = await call({ action: "list" });
+  $("#loginBtn").disabled = false;
+  if (!j.ok){ $("#lmsg").textContent = errText(j.error); $("#lmsg").classList.add("err"); return; }
+  try { sessionStorage.setItem("ypw", pw); } catch {}
+  $("#lmsg").textContent = ""; $("#pw").value = "";
+  notes = j.notes || []; show(true); render();
+});
+
+function logout(m){
+  pw = ""; notes = [];
+  try { sessionStorage.removeItem("ypw"); } catch {}
+  show(false); $("#lmsg").textContent = m || ""; $("#lmsg").classList.toggle("err", !!m);
+}
+$("#logout").addEventListener("click", () => logout());
+$("#refresh").addEventListener("click", () => load());
+$("#q").addEventListener("input", render);
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+
+if (pw){ show(true); load().then(ok => { if (!ok && !$("#panel").hidden) {} }); } else show(false);
+}
+</script>
+</body>
+</html>
