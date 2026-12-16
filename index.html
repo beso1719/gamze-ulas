@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nişan davetiyesi</title>
 <meta name="claude:search" content="Tek dokunuşla açılan hareketli dijital nişan davetiyesi. Açılışta yaprak ve ışık videosu üzerinde isimler ve Davetiyeyi aç düğmesi görünür; dokununca video arka plana çekilir, altın yüzüklü kart yükselir ve içindeki tarih, saat, aile isimleri ve adres sırayla belirir. Konuma git, takvime ekle ve not bırak düğmeleri vardır; misafirlerin notları kartın altında tek tek döner, ayrı bir sayfada hepsi okunur. Krem kâğıt, adaçayı yeşili yapraklar ve altın detaylı zarif davetiye.">
-<meta name="description" content="Gamze & Ulaş nişan davetiyesi · 23 Ocak 2027 Cumartesi, saat 14.00 · Aktepe, Hassa / Hatay">
+<meta name="description" content="Gamze & Ulaş nişan davetiyesi · 23 Ocak 2027 Cumartesi, saat 14.00 · Lavinya Davet Evi, Aktepe, Hassa / Hatay">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gamze & Ulaş · Nişan Davetiyesi">
-<meta property="og:description" content="23 Ocak 2027 Cumartesi, saat 14.00 · Aktepe, Hassa / Hatay. Davetiyeyi açmak için dokunun.">
+<meta property="og:description" content="23 Ocak 2027 Cumartesi, saat 14.00 · Lavinya Davet Evi, Aktepe, Hassa / Hatay. Davetiyeyi açmak için dokunun.">
 <meta property="og:image" content="https://beso1719.github.io/gamze-ulas/kapak.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://beso1719.github.io/gamze-ulas/">
@@ -114,6 +114,7 @@ body.open .rule .lf{animation:fade 1s ease calc(2.8s + var(--i) * .6s) forwards}
 .fam small{display:block;font-size:max(13px,3.3cqw);font-weight:600;letter-spacing:.08em;color:var(--gold-d)}
 .fam span{font-size:max(15px,4.4cqw);color:var(--ink)}
 .addr{margin:0;font-style:italic;font-size:max(13px,3.6cqw);line-height:1.35;color:var(--ink2);max-width:62cqw}
+.venue{margin:1.2cqw 0 0;font:400 max(22px,8.2cqw)/1.1 "Pinyon Script",cursive;color:var(--gold-d)}
 .note{margin:0;font-style:italic;font-size:max(13px,3.5cqw);color:var(--ink2)}
 
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;opacity:0}
@@ -165,6 +166,7 @@ body.open #ticker{animation:up 1.5s var(--slow) var(--td,7s) forwards}
   .fam small{font-size:max(10px,3.2cqw)}
   .fam span{font-size:max(12px,4.3cqw)}
   .addr{font-size:max(11px,3.5cqw)}
+  .venue{font-size:max(18px,8cqw)}
 }
 
 /* müzik düğmesi */
@@ -266,6 +268,7 @@ body.notes #notes{visibility:visible;opacity:1;transition:opacity 1.1s ease .35s
         </svg>
         <div class="fam" id="fam"></div>
         <p class="addr s" id="addr"></p>
+        <p class="venue s" id="venue"></p>
       </div>
     </article>
   </div>
@@ -320,7 +323,7 @@ const C = {
     ["Özbek Ailesi", "Kemal & Pervin"],
     ["Uzun Ailesi", "Fadlı & Nimet"]
   ],
-  venue: "Nişan adresi",
+  venue: "Lavinya Davet Evi",
   addr: "İbrahim Karaoğlanoğlu Cd. No:3, 31710 Aktepe, Hassa / Hatay",
   mapUrl: "https://maps.app.goo.gl/VEWh3umPUQytewDs6",
   notesUrl: "https://script.google.com/macros/s/AKfycbxcpoRaIMZE5K5nd_9Hfh3wrzrUZukJkmEx7xQEbsNN3QXSWSvXg33z-illpS58_Jpu1A/exec"                             // Google Apps Script web uygulaması adresi (notlar burada saklanır)
@@ -341,10 +344,12 @@ $("#when").innerHTML = `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}, 
 $("#fam").innerHTML = C.families.map((f, i) => `<p class="s" style="--i:${4 + i * .6}"><small>${esc(f[0])}</small><span>${esc(f[1])}</span></p>`).join("");
 $("#addr").innerHTML = esc(C.addr);
 $("#addr").style.setProperty("--i", 4 + C.families.length * .6 + .4);
-$(".acts").style.setProperty("--ad", (2.1 + (5.4 + C.families.length * .6) * .6).toFixed(2) + "s");
+$("#venue").textContent = C.venue;
+$("#venue").style.setProperty("--i", 4 + C.families.length * .6 + 1.1);
+$(".acts").style.setProperty("--ad", (2.1 + (6.1 + C.families.length * .6) * .6).toFixed(2) + "s");
 document.title = `${C.n1} & ${C.n2} · Nişan davetiyesi`;
 
-const q = encodeURIComponent(C.addr);
+const q = encodeURIComponent(`${C.venue}, ${C.addr}`);
 $("#mapBtn").href = C.mapUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
 const ical = t => t.getFullYear() + p2(t.getMonth() + 1) + p2(t.getDate()) + "T" + p2(t.getHours()) + p2(t.getMinutes()) + "00";
 const end = new Date(d.getTime() + C.hours * 36e5);
@@ -490,7 +495,7 @@ function tick(){
   if (tFirst){ tFirst = false; fill(); } else { tItem.classList.add("out"); setTimeout(fill, 700); }
 }
 function startTicker(){ clearInterval(tTimer); tick(); tTimer = setInterval(() => { if (!document.hidden && !document.body.classList.contains("notes")) tick(); }, TICK); }
-tk.style.setProperty("--td", (2.1 + (5.4 + C.families.length * .6) * .6 + .5).toFixed(2) + "s");
+tk.style.setProperty("--td", (2.1 + (6.1 + C.families.length * .6) * .6 + .5).toFixed(2) + "s");
 tk.addEventListener("click", () => showNotes(true));
 tk.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); showNotes(true); } });
 if (API) load().then(ok => {
