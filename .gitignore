@@ -1,0 +1,14 @@
+# yalnızca yayındaki site dosyaları
+/*
+!/index.html
+!/kapak.jpg
+!/notlar-apps-script.gs
+!/.nojekyll
+!/.gitignore
+!/img/
+/img/*
+!/img/kart.jpg
+!/video/
+/video/*
+!/video/yaprak.mp4
+!/video/yaprak.jpg
