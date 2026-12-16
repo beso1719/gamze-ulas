@@ -114,7 +114,7 @@ body.open .rule .lf{animation:fade 1s ease calc(2.8s + var(--i) * .6s) forwards}
 .fam small{display:block;font-size:max(13px,3.3cqw);font-weight:600;letter-spacing:.08em;color:var(--gold-d)}
 .fam span{font-size:max(15px,4.4cqw);color:var(--ink)}
 .addr{margin:0;font-style:italic;font-size:max(13px,3.6cqw);line-height:1.35;color:var(--ink2);max-width:62cqw}
-.venue{margin:1.2cqw 0 0;font:400 max(22px,8.2cqw)/1.1 "Pinyon Script",cursive;color:var(--gold-d)}
+.venue{margin:1.4cqw 0 0;align-self:flex-end;margin-right:2cqw;width:52cqw;text-align:center;white-space:pre-line;font:400 max(22px,8.4cqw)/1.05 "Pinyon Script",cursive;color:var(--gold-d)}
 .note{margin:0;font-style:italic;font-size:max(13px,3.5cqw);color:var(--ink2)}
 
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;opacity:0}
@@ -344,7 +344,7 @@ $("#when").innerHTML = `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}, 
 $("#fam").innerHTML = C.families.map((f, i) => `<p class="s" style="--i:${4 + i * .6}"><small>${esc(f[0])}</small><span>${esc(f[1])}</span></p>`).join("");
 $("#addr").innerHTML = esc(C.addr);
 $("#addr").style.setProperty("--i", 4 + C.families.length * .6 + .4);
-$("#venue").textContent = C.venue;
+$("#venue").textContent = C.venue.replace(/ (\S+)$/, "\n$1");   // son kelime alt satıra
 $("#venue").style.setProperty("--i", 4 + C.families.length * .6 + 1.1);
 $(".acts").style.setProperty("--ad", (2.1 + (6.1 + C.families.length * .6) * .6).toFixed(2) + "s");
 document.title = `${C.n1} & ${C.n2} · Nişan davetiyesi`;
